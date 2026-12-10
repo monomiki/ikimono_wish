@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ほしいもの — wishlist</title>
+<meta name="description" content="ミキのほしいものリスト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4552d'/%3E%3Cpath d='M9 12h14l-1.6 11H10.6L9 12Z' fill='none' stroke='%23fff7ef' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M12.5 12a3.5 3.5 0 0 1 7 0' fill='none' stroke='%23fff7ef' stroke-width='1.8'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#list">一覧へ</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <div class="brand">
+      <h1 class="brand__title" id="siteTitle">ほしいもの</h1>
+      <p class="brand__intro" id="siteIntro">気になっているものを、少しずつ。</p>
+    </div>
+
+    <div class="tools">
+      <div class="sizer" role="group" aria-label="表示サイズ">
+        <button class="sizer__btn" data-size="s" title="小さく表示" aria-pressed="false"><span class="sizer__dot"></span></button>
+        <button class="sizer__btn" data-size="m" title="標準で表示" aria-pressed="true"><span class="sizer__dot"></span></button>
+        <button class="sizer__btn" data-size="l" title="大きく表示" aria-pressed="false"><span class="sizer__dot"></span></button>
+      </div>
+
+      <button class="icon-btn" id="addBtn" title="追加 (A)" aria-label="追加">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="ライト／ダーク" aria-label="テーマ切替">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="設定" aria-label="設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="cats" id="cats" aria-label="サブカテゴリー"></nav>
+</header>
+
+<main class="wrap">
+  <div class="statusbar">
+    <p class="statusbar__count" id="count"></p>
+    <p class="statusbar__mode" id="modeNote" hidden></p>
+  </div>
+
+  <section class="list" id="list" data-size="m" aria-live="polite"></section>
+
+  <section class="empty" id="empty" hidden>
+    <p class="empty__mark">◍</p>
+    <h2 class="empty__title">まだ何も並んでいません</h2>
+    <p class="empty__text">商品ページのURLを貼るだけで、サムネイルが並びます。</p>
+    <button class="btn btn--primary" id="emptyAdd">最初のひとつを追加</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__gift">
+    <span>贈ってくださる方へ</span>
+    <button class="link-btn" id="giftBtn">贈り先を聞く</button>
+  </p>
+  <p class="foot__meta" id="updated"></p>
+</footer>
+
+<!-- 追加・編集 -->
+<dialog class="sheet" id="editor">
+  <form method="dialog" class="sheet__inner" id="editorForm">
+    <header class="sheet__head">
+      <h2 class="sheet__title" id="editorTitle">追加する</h2>
+      <button class="icon-btn icon-btn--ghost" value="cancel" formnovalidate aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="field">
+      <label class="field__label" for="fUrl">商品ページのURL</label>
+      <div class="field__row">
+        <input class="input" id="fUrl" type="url" inputmode="url" placeholder="https://www.amazon.co.jp/dp/… / https://www.yodobashi.com/…">
+        <button class="btn btn--ghost" type="button" id="fetchBtn">読み取る</button>
+      </div>
+      <p class="field__hint" id="fetchHint">Amazon・ヨドバシ・その他のショップに対応。うまく取れないときは手で入れてください。</p>
+    </div>
+
+    <div class="preview" id="preview" hidden>
+      <div class="preview__img"><img id="previewImg" alt=""></div>
+      <div class="preview__body">
+        <p class="preview__shop" id="previewShop"></p>
+        <p class="preview__title" id="previewTitle"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="fTitle">名前</label>
+      <input class="input" id="fTitle" type="text" placeholder="商品名" required>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="field__label" for="fPrice">価格</label>
+        <input class="input" id="fPrice" type="text" inputmode="numeric" placeholder="例: 12,800">
+      </div>
+      <div class="field">
+        <label class="field__label" for="fCategory">カテゴリー</label>
+        <select class="input" id="fCategory"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field__label">ほしさ</span>
+      <div class="stars" id="starRow" role="radiogroup" aria-label="ほしさ">
+        <button type="button" class="star" data-v="1" aria-label="1">★</button>
+        <button type="button" class="star" data-v="2" aria-label="2">★</button>
+        <button type="button" class="star" data-v="3" aria-label="3">★</button>
+        <span class="stars__label" id="starLabel">ふつう</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="fNote">メモ</label>
+      <textarea class="input input--area" id="fNote" rows="2" placeholder="色、サイズ、代替品など"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="fImage">画像URL（任意）</label>
+      <input class="input" id="fImage" type="url" placeholder="https://…">
+    </div>
+
+    <footer class="sheet__foot">
+      <button class="btn btn--danger" type="button" id="deleteBtn" hidden>削除</button>
+      <span class="spacer"></span>
+      <button class="btn btn--ghost" value="cancel" formnovalidate>やめる</button>
+      <button class="btn btn--primary" value="save" id="saveBtn">保存</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- 贈り先 -->
+<dialog class="sheet sheet--narrow" id="gift">
+  <div class="sheet__inner">
+    <header class="sheet__head">
+      <h2 class="sheet__title">贈り先について</h2>
+      <button class="icon-btn icon-btn--ghost" data-close aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="gift__body">
+      <p id="giftText">贈ってくださる場合は、ミキまでひとことご連絡ください。住所をお伝えします。</p>
+      <p class="gift__note" id="giftNote" hidden></p>
+      <div class="gift__actions">
+        <button class="btn btn--primary" id="giftMail" hidden>メールで聞く</button>
+        <button class="btn btn--ghost" id="giftCopy">文面をコピー</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- 設定 -->
+<dialog class="sheet" id="settings">
+  <div class="sheet__inner">
+    <header class="sheet__head">
+      <h2 class="sheet__title">設定</h2>
+      <button class="icon-btn icon-btn--ghost" data-close aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <section class="set">
+      <h3 class="set__title">ページ</h3>
+      <div class="field"><label class="field__label" for="sTitle">タイトル</label><input class="input" id="sTitle"></div>
+      <div class="field"><label class="field__label" for="sIntro">ひとこと</label><input class="input" id="sIntro"></div>
+      <div class="grid2">
+        <div class="field"><label class="field__label" for="sContact">連絡先メール（任意）</label><input class="input" id="sContact" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label class="field__label" for="sGiftNote">贈り先メモ（任意）</label><input class="input" id="sGiftNote" placeholder="例: DMで住所をお伝えします"></div>
+      </div>
+    </section>
+
+    <section class="set">
+      <h3 class="set__title">カテゴリー</h3>
+      <ul class="catlist" id="catList"></ul>
+      <div class="field__row">
+        <input class="input" id="newCat" placeholder="新しいカテゴリー名">
+        <button class="btn btn--ghost" type="button" id="addCat">追加</button>
+      </div>
+    </section>
+
+    <section class="set">
+      <h3 class="set__title">保存先（GitHub）</h3>
+      <p class="set__hint">この端末だけに入力してください。空のままならブラウザ内保存になります。</p>
+      <div class="grid2">
+        <div class="field"><label class="field__label" for="sOwner">ユーザー名</label><input class="input" id="sOwner" placeholder="miki"></div>
+        <div class="field"><label class="field__label" for="sRepo">リポジトリ名</label><input class="input" id="sRepo" placeholder="wishlist"></div>
+      </div>
+      <div class="field"><label class="field__label" for="sToken">トークン（repo 権限）</label><input class="input" id="sToken" type="password" autocomplete="off" placeholder="ghp_… / github_pat_…"></div>
+      <div class="field"><label class="field__label" for="sBranch">ブランチ</label><input class="input" id="sBranch" placeholder="main"></div>
+    </section>
+
+    <section class="set">
+      <h3 class="set__title">データ</h3>
+      <div class="field__row">
+        <button class="btn btn--ghost" type="button" id="exportBtn">書き出す</button>
+        <button class="btn btn--ghost" type="button" id="importBtn">読み込む</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </section>
+
+    <footer class="sheet__foot">
+      <span class="spacer"></span>
+      <button class="btn btn--ghost" data-close>閉じる</button>
+      <button class="btn btn--primary" id="settingsSave">保存</button>
+    </footer>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "site": {
+    "title": "ほしいもの",
+    "intro": "気になっているものを、少しずつ。",
+    "contact": "",
+    "giftNote": "",
+    "giftText": "贈ってくださる場合は、ミキまでひとことご連絡ください。住所をお伝えします。"
+  },
+  "categories": [
+    { "id": "gadget", "name": "ガジェット", "mark": "◍" },
+    { "id": "photo", "name": "写真・カメラ", "mark": "◐" },
+    { "id": "book", "name": "本・画集", "mark": "▤" },
+    { "id": "life", "name": "暮らし", "mark": "◒" },
+    { "id": "other", "name": "その他", "mark": "○" }
+  ],
+  "items": [
+    {
+      "id": "sample-1",
+      "title": "AirPods Pro（第2世代）",
+      "url": "https://www.amazon.co.jp/dp/B0D1XD1ZV3",
+      "image": "https://m.media-amazon.com/images/P/B0D1XD1ZV3.01._SCLZZZZZZZ_.jpg",
+      "price": "39,800",
+      "note": "散歩用。ノイズキャンセリングが欲しい。",
+      "category": "gadget",
+      "shop": "Amazon",
+      "priority": 3,
+      "createdAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "sample-2",
+      "title": "クラッチバッグ型スマホショルダーケース",
+      "url": "https://www.yodobashi.com/product/100000001007645123/",
+      "image": "https://image.yodobashi.com/product/100/000/001/007/645/123/100000001007645123_10203.jpg",
+      "price": "",
+      "note": "黒。",
+      "category": "life",
+      "shop": "ヨドバシ",
+      "priority": 2,
+      "createdAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "sample-3",
+      "title": "サンプル：本・画集の枠",
+      "url": "",
+      "image": "",
+      "price": "",
+      "note": "この3件はサンプルです。編集から消してください。",
+      "category": "book",
+      "shop": "",
+      "priority": 1,
+      "createdAt": "2026-12-09T00:00:00.000Z"
+    }
+  ]
+}
